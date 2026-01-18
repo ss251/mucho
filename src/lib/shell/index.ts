@@ -8,7 +8,7 @@ import { warnMessage } from "@/lib/logs";
 import { type ChildProcess, execSync, spawn } from "node:child_process";
 import { logger } from "../logger";
 
-export const VERSION_REGEX = /(?:[\w-]+\s+)?(\d+\.\d+\.?\d+?)/;
+export const VERSION_REGEX = /(?:[\w-]+\s+)?(\d+\.\d+\.?\d+)/;
 
 /**
  * Check if a given command name is installed and available on the system
