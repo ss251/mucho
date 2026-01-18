@@ -259,7 +259,7 @@ export async function installAnchorVersionManager({
     let installedVersion = await installedToolVersion("avm");
     if (installedVersion) {
       let message = `avm ${installedVersion} is already installed`;
-      if (updateAvailable) {
+      if (updateAvailable?.needsUpdate) {
         message = picocolors.yellow(message + ` - update available`);
       }
       // todo: do we want to help people update avm?
@@ -316,7 +316,7 @@ export async function installAnchorUsingAvm({
 
     if (installedVersion) {
       let message = `anchor ${installedVersion} is already installed`;
-      if (updateAvailable) {
+      if (updateAvailable?.needsUpdate) {
         message = picocolors.yellow(
           message + ` - v${updateAvailable.latest} available`,
         );
@@ -442,7 +442,7 @@ export async function installTrident({
     let installedVersion = await installedToolVersion("trident");
     if (installedVersion) {
       let message = `trident ${installedVersion} is already installed`;
-      if (updateAvailable) {
+      if (updateAvailable?.needsUpdate) {
         message = picocolors.yellow(
           message + ` - ${updateAvailable.latest} available`,
         );
@@ -506,7 +506,7 @@ export async function installZest({
     let installedVersion = await installedToolVersion("zest");
     if (installedVersion) {
       let message = `zest ${installedVersion} is already installed`;
-      if (updateAvailable) {
+      if (updateAvailable?.needsUpdate) {
         message = picocolors.yellow(message + ` - update available`);
       }
       spinner.info(message);
@@ -659,7 +659,7 @@ export async function installSolanaVerify({
     let installedVersion = await installedToolVersion("verify");
     if (installedVersion) {
       let message = `solana-verify ${installedVersion} is already installed`;
-      if (updateAvailable) {
+      if (updateAvailable?.needsUpdate) {
         message = picocolors.yellow(
           message + ` - ${updateAvailable.latest} available`,
         );
